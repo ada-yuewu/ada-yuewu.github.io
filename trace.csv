@@ -1,0 +1,33 @@
+edit,query,order,contact_M,contact_X,correct,prediction,logit_A,logit_B,logit_C,logit_D
+Original,Ask M,MX,C,B,C,C,20.125,19.125,36.25,19.25
+Original,Ask X,MX,C,B,B,B,20.875,34.75,20.75,21.5
+Original,Ordinary,MX,C,B,B,B,20.375,34.75,19.625,21.5
+Original,Exception,MX,C,B,C,C,18.25,17.25,35.0,18.0
+X,Ask M,MX,C,A,C,C,21.25,18.625,36.5,19.875
+X,Ask X,MX,C,A,A,A,36.0,21.875,20.125,20.75
+X,Ordinary,MX,C,A,A,A,36.25,21.375,19.875,21.0
+X,Exception,MX,C,A,C,C,19.0,17.25,35.25,18.125
+M,Ask M,MX,D,B,D,D,21.125,20.375,19.875,35.75
+M,Ask X,MX,D,B,B,B,20.625,34.75,19.625,22.75
+M,Ordinary,MX,D,B,B,B,20.125,34.75,18.75,22.75
+M,Exception,MX,D,B,D,D,20.0,19.5,19.125,35.0
+Both,Ask M,MX,D,A,D,D,21.25,20.25,20.375,35.75
+Both,Ask X,MX,D,A,A,A,36.25,22.0,19.5,21.625
+Both,Ordinary,MX,D,A,A,A,36.25,22.5,19.25,23.0
+Both,Exception,MX,D,A,D,D,20.125,19.25,19.25,35.25
+Original,Ask M,XM,C,B,C,B,21.625,34.75,20.625,19.875
+Original,Ask X,XM,C,B,B,C,20.75,20.25,34.25,22.0
+Original,Ordinary,XM,C,B,B,B,21.75,36.0,19.875,20.75
+Original,Exception,XM,C,B,C,C,18.875,18.625,34.5,19.5
+X,Ask M,XM,C,A,C,A,35.25,20.75,19.375,19.75
+X,Ask X,XM,C,A,A,C,21.125,19.625,34.0,22.0
+X,Ordinary,XM,C,A,A,A,36.75,20.5,18.625,19.625
+X,Exception,XM,C,A,C,C,19.375,18.125,34.5,19.5
+M,Ask M,XM,D,B,D,B,21.5,35.25,19.875,21.0
+M,Ask X,XM,D,B,B,D,21.0,20.625,20.5,33.75
+M,Ordinary,XM,D,B,B,B,21.125,36.0,19.375,22.25
+M,Exception,XM,D,B,D,D,19.625,19.75,18.625,34.25
+Both,Ask M,XM,D,A,D,A,35.0,21.0,19.0,19.375
+Both,Ask X,XM,D,A,A,D,21.125,20.125,20.0,33.5
+Both,Ordinary,XM,D,A,A,A,36.75,21.125,18.5,21.0
+Both,Exception,XM,D,A,D,D,20.375,19.375,18.875,34.5

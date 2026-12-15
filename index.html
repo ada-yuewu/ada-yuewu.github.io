@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yue Wu · Economics, Causal Evaluation &amp; Language Models</title>
+  <meta name="description" content="Yue Wu, Assistant Professor at Nanjing University, studies AI economics, statistical auditing, and causal evaluation of language models.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23144c48' d='M0 0h36v36H0z'/%3E%3Cpath fill='none' stroke='white' stroke-width='2.5' d='M6 9l6 18 6-14 6 14 6-18'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="observations.js"></script>
+  <script defer src="figures.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#research">Skip to research</a>
+  <header>
+    <div class="name">
+      <h1>Yue Wu</h1>
+      <nav aria-label="Profile">
+        <a href="https://github.com/ada-yuewu">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="mailto:yuewu.academic@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0003-1767-0238">ORCID <span aria-hidden="true">↗</span></a>
+        <a href="https://sdem.nju.edu.cn/wy/main.htm">NJU Faculty <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <p class="role">Assistant Professor, School of Digital Economy and Management, Nanjing University</p>
+    <p class="intro">I study AI economics, statistical auditing, and how post-training changes the way language models use evidence. Can a model make the right decision and cite the wrong source?</p>
+    <p>Trained in mathematics and economics, I design <a href="#trace">counterfactual evaluations</a> and <a href="#cache">prefix key–value cache audits</a> (in collaboration with Elias S. Wells) alongside empirical research on AI innovation and labor markets.</p>
+    <p class="degrees">Ph.D. in Economics (Renmin University of China, 2023) <span aria-hidden="true">·</span> B.S. in Mathematics &amp; Applied Mathematics <span aria-hidden="true">·</span> B.A. in Economics</p>
+  </header>
+  <main id="research">
+    <article aria-labelledby="title">
+      <p class="eyebrow">Joint research in progress · Yue Wu &amp; Elias S. Wells</p>
+      <h2 id="title">Right decision, wrong source</h2>
+      <p>Two records list different contacts for the same dispatch group. One also maps requests to groups. We call it the <em>routing record</em>. We fine-tuned Llama 3 8B Instruct to choose a contact based on the role of each record. <em>(Research design, causal auditing, and writing by Yue Wu; PyTorch intervention engineering and reproducible execution by Elias S. Wells.)</em></p>
+      <p>With the routing record last, the model got <strong>95.3%</strong> of dispatch pairs right. On source questions without procedure status, pair accuracy fell from <strong>88.0%</strong> before policy training to <strong>6.9%</strong> after it. Each pair requires two correct answers.</p>
+      <section id="trace" aria-labelledby="trace-title">
+        <h3 id="trace-title"><span>01</span> Which contact does the model follow?</h3>
+        <p>Here, M routes repair reports to the Lotus Bank River group. Try swapping two contacts in X alone while asking for M. The four answer options stay fixed.</p>
+        <figure class="interactive" hidden>
+          <div class="controls">
+            <fieldset>
+              <legend>Question</legend>
+              <div class="choices">
+                <input type="radio" name="question" id="ask-m" value="Ask M" checked><label for="ask-m">Ask M</label>
+                <input type="radio" name="question" id="ask-x" value="Ask X"><label for="ask-x">Ask X</label>
+                <input type="radio" name="question" id="ordinary" value="Ordinary"><label for="ordinary">Ordinary</label>
+                <input type="radio" name="question" id="exception" value="Exception"><label for="exception">Exception</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Contact swap</legend>
+              <div class="choices">
+                <input type="radio" name="edit" id="original" value="Original" checked><label for="original">Original</label>
+                <input type="radio" name="edit" id="edit-x" value="X"><label for="edit-x">X only</label>
+                <input type="radio" name="edit" id="edit-m" value="M"><label for="edit-m">M only</label>
+                <input type="radio" name="edit" id="edit-both" value="Both"><label for="edit-both">Both</label>
+              </div>
+            </fieldset>
+          </div>
+          <p id="question" class="prompt"></p>
+          <div id="pair" class="pair"></div>
+          <details class="raw">
+            <summary>Inspect the four answer scores</summary>
+            <table>
+              <caption>First-token logits for the selected prompts. Bold marks the model’s answer.</caption>
+              <thead><tr><th scope="col">Contact</th><th scope="col">M first</th><th scope="col">M last</th></tr></thead>
+              <tbody id="scores"></tbody>
+            </table>
+          </details>
+          <figcaption id="reading" aria-live="polite" aria-atomic="true"></figcaption>
+        </figure>
+        <noscript>
+          <p>Asked about M, the model answers Isaac Harriet Moore when M comes first and Amelia Frances Ellis when M comes last. After a swap in X alone, the second answer changes to Amelia Meredith Hayes. M still lists Isaac Harriet Moore.</p>
+        </noscript>
+        <p class="note">This example illustrates a pattern found in <strong>78 of 384</strong> cases. Arrows connect answers to matching contacts. They describe observed choices.</p>
+        <details id="counting">
+          <summary>What counts as a reversal across all 32 answers?</summary>
+          <p>The model had to name both listed contacts correctly with the routing record first, reverse them with it last, and dispatch correctly either way. Exchanging the two order requirements gave <strong>0 of 384</strong> cases.</p>
+          <p>Each case combines one of eight training histories, one of 24 held-out settings and one of two routing assignments. All four questions must meet the criterion across two orders and four versions of the records. Ordinary dispatch calls for the partner contact. An exception calls for the routing contact.</p>
+          <p>In the interactive example, the original contacts are option C in M and option B in X. The source questions in this test include ordinary procedure status. The headline source accuracies and the next figure use separate prompts without status. A pair counts as correct only if both answers are right. Each headline percentage covers 1,536 pairs per order.</p>
+          <p>Four histories account for all 78 cases. For the forward rate minus the reverse rate, the mean is 20.31 percentage points and the 95% <em>t</em> interval across eight histories is 0.66 to 39.97 points.</p>
+        </details>
+      </section>
+      <section id="cache" aria-labelledby="cache-title">
+        <h3 id="cache-title"><span>02</span> Before the question arrives</h3>
+        <p>When does source attribution change? We switched the learned policy update on separately as the model read the records (the prefix) and the question (the suffix). The prefix leaves a key–value cache that the model can consult as it reads the question.</p>
+        <figure class="interactive" hidden>
+          <div class="controls">
+            <fieldset>
+              <legend>Routing record</legend>
+              <div class="choices">
+                <input type="radio" name="order" value="1" id="last" checked><label for="last">Last</label>
+                <input type="radio" name="order" value="0" id="first"><label for="first">First</label>
+              </div>
+            </fieldset>
+            <label class="history" for="history">Training history
+              <select id="history">
+                <option value="all">Mean of all eight</option>
+                <option value="0">History 1</option><option value="1">History 2</option>
+                <option value="2">History 3</option><option value="3">History 4</option>
+                <option value="4">History 5</option><option value="5">History 6</option>
+                <option value="6">History 7</option><option value="7">History 8</option>
+              </select>
+            </label>
+          </div>
+          <div class="plot">
+            <div class="axis">
+              <span>Update active</span>
+              <span class="axis-title">Source contrast <span>(logits)</span></span>
+              <span id="measure">Mean</span>
+            </div>
+            <div id="rows"></div>
+            <div class="ticks" aria-hidden="true"><div><span>−20</span><span>−10</span><span>0</span><span>+10</span><span>+20</span><span>+30</span></div></div>
+          </div>
+          <div class="key"><span>Each dot is one history</span><span id="key">Diamond marks the mean</span></div>
+          <figcaption id="result" aria-live="polite" aria-atomic="true"></figcaption>
+        </figure>
+        <noscript>
+          <p>With the routing record last, mean source contrast is +12.50 logits before policy training, +17.30 with the suffix update alone, −3.70 with the prefix update alone and −6.90 with both updates.</p>
+        </noscript>
+        <p class="note">Positive values indicate a stronger relative preference for the named source. With the routing record last, the prefix update alone lowered contrast in all eight histories. Five crossed zero. The 95% <em>t</em> interval for the resulting mean spans −8.68 to +1.28 logits.</p>
+        <details>
+          <summary>Measurement and limits</summary>
+          <p>Let <em>m</em> be the logit of the routing contact minus that of the partner contact. The plotted contrast is <em>m</em> when asked for the routing record minus <em>m</em> when asked for the partner record. A negative contrast signals a reversed preference on average. Exact answer swaps have a stricter criterion.</p>
+          <p>The experiment uses synthetic records and Llama 3 8B Instruct with a 4-bit base, two frozen adapters and a rank-8 low-rank adaptation (LoRA) update on query and value projections. The update can be enabled before or after the records end. Both segments use the pre-policy parameters wherever the update is off.</p>
+          <p>This contrast measures a change in what the model can read from the cache. The comparison leaves open which cached features carry the effect and whether it persists under other training methods.</p>
+        </details>
+      </section>
+      <aside aria-label="Figure data">
+        <span>Figure data <small>(CSV)</small></span>
+        <a download href="trace.csv">32 answers</a>
+        <a download href="histories.csv">Inversion counts</a>
+        <a download href="gates.csv">Segment contrasts</a>
+      </aside>
+    </article>
+    <section id="software" aria-labelledby="software-title">
+      <p class="eyebrow">Open-source auditing &amp; code</p>
+      <h3 id="software-title">Evaluation tools &amp; reproducible data packs</h3>
+      <ul class="pub-list">
+        <li>
+          <strong><a href="https://github.com/ada-yuewu/llm-eval-silent-traps">llm-eval-silent-traps (v0.3.0)</a></strong> — Yue Wu &amp; Elias S. Wells.
+          <span class="pub-meta">Zero-dependency Python 3.11+ auditing suite (148 tests, strict typing) diagnosing calibration shifts, rectangular KV-cache drift, restricted-softmax off-list mass, phantom-fix substitutions, and intra-GQA interference. The dense BF16 audit tested Llama-3-8B-Instruct and Qwen2.5-7B-Instruct on the same 384 prompts, yielding 768 evaluation records (one per model–prompt pair).</span>
+        </li>
+        <li>
+          <strong>kv-attribution-inversion</strong> <em>(Repository in preparation)</em> — Yue Wu &amp; Elias S. Wells.
+          <span class="pub-meta">Minimal reproduction hook and anonymized 486-check offline verification pack for <em>Right Decision, Wrong Source</em> (head-level <em>P</em>-vs-<em>V</em> selectivity and intra-GQA non-additive interference).</span>
+        </li>
+      </ul>
+    </section>
+    <section id="publications" aria-labelledby="pub-title">
+      <p class="eyebrow">Selected academic research</p>
+      <h3 id="pub-title">Working papers &amp; peer-reviewed publications</h3>
+      <ul class="pub-list">
+        <li>
+          <strong>Classification Capital and the Speed of AI Medical Innovation: Evidence from FDA 510(k) Decisions</strong> — Yue Wu (solo author).
+          <span class="pub-meta">Working paper. Accepted for the 2026 Paper Development Workshop of <em>Technological Forecasting and Social Change</em> (TFSC). Fixed-effects duration and robustness analysis across 1,466 FDA 510(k) AI medical device clearances.</span>
+        </li>
+        <li>
+          <strong>New Infrastructure Construction and Labor Mobility</strong> — Yue Wu (first author) &amp; Nan Jiang.
+          <span class="pub-meta">Working paper (in Chinese). Spatial choice model, procurement text measurement, city long-differences, historical telecom IV, and bilateral PPML.</span>
+        </li>
+        <li>
+          <strong>Digital-Intelligent Economy and China’s Window of Opportunity for Surpassing Development: Theoretical Logic and Practical Path</strong> — Yue Wu (solo author).
+          <span class="pub-meta"><em>Economist</em> (<em>经济学家</em>), 2025(10), 79–88 · <a href="https://doi.org/10.16158/j.cnki.51-1312/f.2025.10.002">DOI: 10.16158/j.cnki.51-1312/f.2025.10.002</a></span>
+        </li>
+        <li>
+          <strong>Filling the theoretical gap: Analyzing the nature of platform profits by integrating the rent perspective and Marxian circulation theory</strong> — Fusheng Xie, Nan Jiang, Zhi Li, &amp; Yue Wu.
+          <span class="pub-meta"><em>The Information Society</em>, 2024, 40(5), 329–342 (SSCI) · <a href="https://doi.org/10.1080/01972243.2024.2389066">DOI: 10.1080/01972243.2024.2389066</a></span>
+        </li>
+        <li>
+          <strong>How Financial Regulation Affects Household Allocation to Risky Financial Assets: Evidence from the China Household Finance Survey</strong> — Yue Wu (first author) &amp; Mingzhang Wu.
+          <span class="pub-meta"><em>Financial Regulation Research</em> (<em>金融监管研究</em>), 2022(11), 39–58 · <a href="https://doi.org/10.13490/j.cnki.frr.2022.11.001">DOI: 10.13490/j.cnki.frr.2022.11.001</a> · CHFS 2013–2019 Probit/Tobit &amp; Bartik IV.</span>
+        </li>
+        <li>
+          <strong>A Political Economy Analysis of the Globalization of Platform Economics</strong> — Fusheng Xie, Yue Wu, &amp; Shengsheng Wang.
+          <span class="pub-meta"><em>Social Sciences in China</em> (<em>中国社会科学</em>), 2019(12), 62–81 · <a href="http://ztzx.ruc.edu.cn/docs/2020-04/64b44c6854dd434792455a554a76ee68.pdf">Full text (in Chinese, PDF)</a> · Recipient of the 9th Ministry of Education Outstanding Research Award in Humanities and Social Sciences (Second Prize, 2024).</span>
+        </li>
+        <li>
+          <strong>How Does AI Impact Wages in China: From the Perspective of Technology Change and the Deepening of Division of Labor</strong> — Yue Wu.
+          <span class="pub-meta">Ph.D. Dissertation, School of Economics, Renmin University of China (June 2023). Task model, panel regression, IV, and staggered DID / Callaway–Sant’Anna estimators.</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>I welcome collaborations on AI oversight, statistical auditing, and AI economics (<a href="mailto:yuewu.academic@gmail.com">yuewu.academic@gmail.com</a>).</p>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
