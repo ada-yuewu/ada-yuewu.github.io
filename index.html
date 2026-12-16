@@ -25,14 +25,14 @@
     </div>
     <p class="role">Assistant Professor, School of Digital Economy and Management, Nanjing University</p>
     <p class="intro">I study AI economics, statistical auditing, and how post-training changes the way language models use evidence. Can a model make the right decision and cite the wrong source?</p>
-    <p>Trained in mathematics and economics, I design <a href="#trace">counterfactual evaluations</a> and <a href="#cache">prefix key–value cache audits</a> (in collaboration with Elias S. Wells) alongside empirical research on AI innovation and labor markets.</p>
+    <p>Trained in mathematics and economics, I design <a href="#trace">counterfactual evaluations</a> and <a href="#cache">prefix key–value cache audits</a> (in collaboration with <a href="https://github.com/eliasruntime">Elias S. Wells</a>) alongside empirical research on AI innovation and labor markets.</p>
     <p class="degrees">Ph.D. in Economics (Renmin University of China, 2023) <span aria-hidden="true">·</span> B.S. in Mathematics &amp; Applied Mathematics <span aria-hidden="true">·</span> B.A. in Economics</p>
   </header>
   <main id="research">
     <article aria-labelledby="title">
-      <p class="eyebrow">Joint research in progress · Yue Wu &amp; Elias S. Wells</p>
+      <p class="eyebrow">Joint research in progress · Yue Wu &amp; <a href="https://github.com/eliasruntime">Elias S. Wells</a></p>
       <h2 id="title">Right decision, wrong source</h2>
-      <p>Two records list different contacts for the same dispatch group. One also maps requests to groups. We call it the <em>routing record</em>. We fine-tuned Llama 3 8B Instruct to choose a contact based on the role of each record. <em>(Research design, causal auditing, and writing by Yue Wu; PyTorch intervention engineering and reproducible execution by Elias S. Wells.)</em></p>
+      <p>Two records list different contacts for the same dispatch group. One also maps requests to groups. We call it the <em>routing record</em>. We fine-tuned Llama 3 8B Instruct to choose a contact based on the role of each record. <em>(Research design, causal auditing, and writing by Yue Wu; PyTorch intervention engineering and reproducible execution by <a href="https://github.com/eliasruntime">Elias S. Wells</a>.)</em></p>
       <p>With the routing record last, the model got <strong>95.3%</strong> of dispatch pairs right. On source questions without procedure status, pair accuracy fell from <strong>88.0%</strong> before policy training to <strong>6.9%</strong> after it. Each pair requires two correct answers.</p>
       <section id="trace" aria-labelledby="trace-title">
         <h3 id="trace-title"><span>01</span> Which contact does the model follow?</h3>
@@ -139,11 +139,11 @@
       <h3 id="software-title">Evaluation tools &amp; reproducible data packs</h3>
       <ul class="pub-list">
         <li>
-          <strong><a href="https://github.com/ada-yuewu/llm-eval-silent-traps">llm-eval-silent-traps (v0.3.0)</a></strong> — Yue Wu &amp; Elias S. Wells.
+          <strong><a href="https://github.com/ada-yuewu/llm-eval-silent-traps">llm-eval-silent-traps (v0.3.0)</a></strong> — Yue Wu &amp; <a href="https://github.com/eliasruntime">Elias S. Wells</a>.
           <span class="pub-meta">Zero-dependency Python 3.11+ auditing suite (148 tests, strict typing) diagnosing calibration shifts, rectangular KV-cache drift, restricted-softmax off-list mass, phantom-fix substitutions, and intra-GQA interference. The dense BF16 audit tested Llama-3-8B-Instruct and Qwen2.5-7B-Instruct on the same 384 prompts, yielding 768 evaluation records (one per model–prompt pair).</span>
         </li>
         <li>
-          <strong>kv-attribution-inversion</strong> <em>(Repository in preparation)</em> — Yue Wu &amp; Elias S. Wells.
+          <strong>kv-attribution-inversion</strong> <em>(Repository in preparation)</em> — Yue Wu &amp; <a href="https://github.com/eliasruntime">Elias S. Wells</a>.
           <span class="pub-meta">Minimal reproduction hook and anonymized 486-check offline verification pack for <em>Right Decision, Wrong Source</em> (head-level <em>P</em>-vs-<em>V</em> selectivity and intra-GQA non-additive interference).</span>
         </li>
       </ul>
