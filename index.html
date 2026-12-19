@@ -139,8 +139,8 @@
       <h3 id="software-title">Evaluation tools &amp; reproducible data packs</h3>
       <ul class="pub-list">
         <li>
-          <strong><a href="https://github.com/ada-yuewu/llm-eval-silent-traps">llm-eval-silent-traps (v0.3.0)</a></strong> — Yue Wu &amp; <a href="https://github.com/eliasruntime">Elias S. Wells</a>.
-          <span class="pub-meta">Zero-dependency Python 3.11+ auditing suite (148 tests, strict typing) diagnosing calibration shifts, rectangular KV-cache drift, restricted-softmax off-list mass, phantom-fix substitutions, and intra-GQA interference. The dense BF16 audit tested Llama-3-8B-Instruct and Qwen2.5-7B-Instruct on the same 384 prompts, yielding 768 evaluation records (one per model–prompt pair).</span>
+          <strong><a href="https://github.com/ada-yuewu/llm-eval-silent-traps">llm-eval-silent-traps (v0.4.0)</a></strong> — Yue Wu &amp; <a href="https://github.com/eliasruntime">Elias S. Wells</a>.
+          <span class="pub-meta">Ten paired diagnostics for LLM evaluation, including greedy chain-of-thought (CoT) cascade drift, calibration, off-list mass, KV-cache parity, phantom fixes and grouped-head interference. The typed Python 3.11+ library and CLI (<code>silent-traps cascade-audit</code>) have no runtime dependencies and use the MIT license. On 256 shared arithmetic, inventory and schedule tasks, greedy trajectories diverged 14%–30% of the time across six path comparisons on dense BF16 Llama-3-8B-Instruct and Qwen2.5-7B-Instruct. All 109 output-head divergences occurred at BF16 ties. When we swapped peers at batch size 8, trajectories diverged in 76/435 cases with a change in left-padding width and 0/77 without one.</span>
         </li>
         <li>
           <strong><a href="https://github.com/ada-yuewu/kv-attribution-inversion">kv-attribution-inversion</a></strong> — Yue Wu &amp; <a href="https://github.com/eliasruntime">Elias S. Wells</a>.
